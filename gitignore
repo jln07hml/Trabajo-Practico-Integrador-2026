@@ -1,0 +1,19 @@
+# El token del bot NUNCA se sube al repositorio (punto 7 del TP).
+token.txt
+*.token
+*.txt
+
+# Archivos de registro del bot (punto 8).
+bot.log
+*.log
+
+# Binarios / compilados.
+bot
+tpI_final
+*.o
+*.exe
+
+# Editor / SO.
+.vscode/
+.idea/
+.DS_Store
