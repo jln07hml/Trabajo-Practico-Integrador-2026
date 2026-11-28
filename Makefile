@@ -1,6 +1,5 @@
 
 CC      = gcc
-CFLAGS  = -Wall -Wextra -g
 CFLAGS  = -std=c99 -pedantic-errors -Wall -Wextra -g
 LDFLAGS = -lcurl
 
@@ -18,5 +17,4 @@ run: $(TARGET)
 clean:
 	rm -f $(TARGET) *.o bot.log
 
-.PHONY: all run clean
 .PHONY: all run clean
