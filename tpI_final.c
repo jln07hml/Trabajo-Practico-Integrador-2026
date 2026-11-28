@@ -3,7 +3,7 @@
 #include <string.h>
 #include <unistd.h>
 #include <curl/curl.h>
-
+#define URL_PRUEBA "https://api.telegram.org/bot.../getUpdates"
 struct memory {
   char *response;
   size_t size;
@@ -48,19 +48,59 @@ static char *get_http (const char *url){
   return out; 
 }
 
-
+static char *leer_token(const char *dir){
+  
+  FILE *f = fopen (dir, "r");
+  
+  if (f==NULL)
+    return NULL;
+  
+    char buf[512];
+  
+  fgets(buf, 512, f);
+  
+  fclose(f);
+  
+  int len = strlen(buf);
+  
+  while (len > 0 && (buf[len - 1] == '\n' || buf[len - 1] == '\r')) {
+    buf[len - 1] = '\0';
+    len--;
+  }
+  
+  char *token = malloc(len + 1);
+  
+  if (token == NULL)
+    return NULL;
+  
+  strcpy(token, buf);
+  return token;
+} 
 /*funciones:
     ...
-    token.
     mensaje.
 */
 
 int main(int argc, char *argv[])
 {
-    /*funciones...*/
-    /*post get-http 
-    free(chunk.response);*/
-  while (1){
-    sleep (2);
+  if (argc < 2){
+    printf ("Debe ser una sola linea el Token");
+    return 1;
   }
+  char *token = leer_token(argv[1]);
+  if (token == NULL){
+    printf ("no se pudo leer");
+    return 1;
+  }
+  char *json = get_http(URL_PRUEBA);
+  if  (json!=NULL){
+    printf("%s\n", json);
+    free (token);
+    free (json);
+  }
+  return 0;
+  /*funciones...*/
+  /*while (1){
+    sleep (2);
+  }*/
 }
